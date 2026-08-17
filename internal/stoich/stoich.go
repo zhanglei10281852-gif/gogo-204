@@ -153,8 +153,12 @@ func (p *Plan) Render() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "plan      %s\n", p.Balanced.Equation())
 	fmt.Fprintf(&b, "extent    %.6f turn(s) of the equation\n", p.Extent)
-	fmt.Fprintf(&b, "limiting  %s at %.4f g/mol, %.6f mol supplied against %d per turn\n",
-		p.Limiting.Formula, p.Limiting.Mass, p.Limiting.Moles, p.Limiting.Coefficient)
+	if p.Limiting != nil {
+		fmt.Fprintf(&b, "limiting  %s at %.4f g/mol, %.6f mol supplied against %d per turn\n",
+			p.Limiting.Formula, p.Limiting.Mass, p.Limiting.Moles, p.Limiting.Coefficient)
+	} else {
+		fmt.Fprintf(&b, "limiting  none; the plan is worked backwards from %s\n", p.Target)
+	}
 	fmt.Fprintf(&b, "reagent        coeff       g/mol         mol           g  turns\n")
 	for _, held := range p.Supplied {
 		note := ""
